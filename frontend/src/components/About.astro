@@ -23,7 +23,7 @@ const traits = [
 
     <!-- Section header -->
     <div class="reveal flex items-center gap-6 mb-14">
-      <span class="section-num" style="-webkit-text-stroke:2px rgba(255,255,255,0.28)">01</span>
+      <span class="section-num">01</span>
       <div>
         <h2 class="text-4xl md:text-5xl font-bold heading-light">About Me</h2>
         <p class="text-base mt-1 text-muted-light">AI/ML Engineer · Delhi, India</p>
@@ -90,23 +90,21 @@ const traits = [
 
         <!-- Punchy headline -->
         <div class="reveal">
-          <p class="text-sm font-bold uppercase tracking-widest mb-3" style="color:#A3E635">What I do</p>
-          <h3 class="text-2xl md:text-3xl font-bold leading-snug heading-light">
-            I build AI systems<br/>
-            <span style="background:linear-gradient(135deg,#4ADE80,#FACC15);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">that actually ship.</span>
+          <p class="text-sm font-bold uppercase tracking-widest mb-2" style="color:#A3E635">What I do</p>
+          <h3 class="text-xl md:text-2xl font-bold heading-light">
+            I build AI systems <span style="background:linear-gradient(135deg,#4ADE80,#FACC15);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">that actually ship.</span>
           </h3>
         </div>
 
         <!-- Bio -->
-        <div class="reveal reveal-delay-1 space-y-3 text-base leading-relaxed text-muted-light">
-          <p>With <strong class="heading-light">7+ years</strong> in AI/ML engineering, I specialise in Generative AI, Agentic AI, and production ML systems. Based in Delhi, I architect enterprise-scale solutions across <strong class="heading-light">US Healthcare and Insurance</strong> domains.</p>
-          <p>At <strong class="heading-light">Fractal</strong>, I lead GenAI initiatives — from real-time voice AI platforms to multi-agent data pipelines — using the latest in <strong class="heading-light">LangChain, LangGraph, MCP, and A2A protocols</strong>.</p>
+        <div class="reveal reveal-delay-1 text-base leading-relaxed text-muted-light">
+          <p>Senior AI/ML Engineer at <strong class="heading-light">Fractal Analytics</strong> with 7+ years building production-grade Generative AI and Agentic systems across <strong class="heading-light">US Healthcare and Insurance</strong>. I architect multi-agent pipelines using <strong class="heading-light">LangChain, LangGraph, MCP and A2A protocols</strong> — from real-time voice AI platforms to automated data extraction workflows.</p>
         </div>
 
         <!-- Traits 2×2 grid -->
         <div class="reveal reveal-delay-1 grid sm:grid-cols-2 gap-3">
-          {traits.map((t, i) => (
-            <div class={`glass-dark rounded-2xl p-4 flex gap-3 items-start hover:shadow-lg transition-all hover:-translate-y-0.5 group`}
+          {traits.map((t) => (
+            <div class="glass-dark rounded-2xl p-4 flex gap-3 items-start hover:shadow-lg transition-all hover:-translate-y-0.5 group"
                  style="border-left:3px solid rgba(74,222,128,0.4)">
               <span class="text-xl mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform">{t.icon}</span>
               <div>
@@ -117,24 +115,11 @@ const traits = [
           ))}
         </div>
 
-        <!-- Domain badges -->
-        <div class="reveal reveal-delay-2">
-          <p class="text-sm font-bold uppercase tracking-widest mb-3 text-muted-light">Domain Focus</p>
-          <div class="flex flex-wrap gap-2">
-            {['US Healthcare','Insurance','Healthcare Electronics','Generative AI','Agentic AI','MCP','A2A Protocol','LangGraph','LangChain'].map(d => (
-              <span class="px-3 py-1.5 rounded-full text-sm font-bold transition-all hover:scale-105 cursor-default"
-                    style="background:rgba(74,222,128,0.15);color:#4ADE80;border:1px solid rgba(74,222,128,0.3)">
-                {d}
-              </span>
-            ))}
-          </div>
-        </div>
-
         <!-- Currently working on -->
         <div class="reveal reveal-delay-2 glass-dark rounded-2xl p-5" style="border-left:3px solid rgba(250,204,21,0.6)">
           <p class="text-sm font-bold uppercase tracking-widest mb-2" style="color:#FACC15">Currently Working On</p>
           <p class="text-base leading-relaxed text-muted-light">
-            Enterprise agentic pipelines at <strong class="heading-light">Fractal</strong> using LangGraph + MCP for US Healthcare clients. Building human-in-the-loop AI workflows with real-time streaming and structured output validation.
+            Enterprise agentic pipelines at <strong class="heading-light">Fractal</strong> using LangGraph + MCP for US Healthcare clients — human-in-the-loop workflows with real-time streaming.
           </p>
         </div>
       </div>
