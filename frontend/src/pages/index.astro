@@ -12,7 +12,7 @@ import Contact from '../components/Contact.astro';
 ---
 <Layout>
   <Nav />
-  <main>
+  <main class="flex flex-col gap-3 md:gap-5">
     <Hero />
     <About />
     <Experience />
@@ -22,9 +22,9 @@ import Contact from '../components/Contact.astro';
     <Certifications />
     <Contact />
   </main>
-  <footer class="py-10 text-center text-sm" style="border-top:1px solid rgba(0,0,0,0.06);color:#9CA3AF">
+  <footer class="py-10 text-center text-sm" style="border-top:1px solid rgba(255,255,255,0.08);color:#9CA3AF;background:#07071a">
     <p>© 2026 <span class="gradient-text font-bold">Saurabh Gupta</span> · AI/ML Engineer · Delhi, India</p>
-    <p class="mt-1 text-xs" style="color:#D1D5DB">Built with Astro + Tailwind · Deployed on Cloudflare Pages</p>
+    <p class="mt-1 text-sm" style="color:#6B7280">Built with Astro + Tailwind · Deployed on Cloudflare Pages</p>
   </footer>
 
   <script>

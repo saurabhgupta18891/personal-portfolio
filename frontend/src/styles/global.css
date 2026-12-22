@@ -5,7 +5,7 @@
 html { scroll-behavior: smooth; overflow-x: hidden; }
 
 body {
-  background: #fafafa;
+  background: #07071a;
   color: #0f0f0f;
   font-family: 'Cabinet Grotesk', ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -74,17 +74,18 @@ img { max-width: 100%; display: block; }
 }
 
 .btn-outline {
-  border: 1.5px solid rgba(0,0,0,0.12);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.85);
   font-weight: 600;
   border-radius: 9999px;
   padding: 0.85rem 2.2rem;
   transition: all 0.2s;
   backdrop-filter: blur(8px);
-  background: rgba(255,255,255,0.5);
+  background: rgba(255,255,255,0.08);
 }
 .btn-outline:hover {
-  border-color: #7C3AED;
-  color: #7C3AED;
+  border-color: #4ADE80;
+  color: #4ADE80;
   transform: translateY(-2px);
 }
 
