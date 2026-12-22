@@ -3,35 +3,34 @@ const categories = [
   {
     name: 'Generative & Agentic AI',
     file: 'genai-agentic.sh',
-    accent: '#4ADE80', glow: 'rgba(74,222,128,0.3)',
+    accent: '#4ADE80',
     cmd: 'load --genai --agentic',
     skills: ['LangChain', 'LangGraph', 'MCP', 'A2A Protocol', 'Google ADK', 'OpenAI API', 'Azure OpenAI', 'Claude', 'RAG Pipelines', 'Function Calling', 'Agentic Workflows', 'Prompt Engineering'],
   },
   {
     name: 'ML & Data Science',
     file: 'ml-data.sh',
-    accent: '#FACC15', glow: 'rgba(250,204,21,0.3)',
+    accent: '#FACC15',
     cmd: 'load --ml --datascience',
     skills: ['Python', 'PyTorch', 'TensorFlow', 'Scikit-learn', 'Hugging Face', 'Vector DBs', 'Azure AI Search', 'Embeddings', 'Fine-tuning', 'MLflow'],
   },
   {
     name: 'Backend & Data Engineering',
     file: 'backend-data.sh',
-    accent: '#A3E635', glow: 'rgba(163,230,53,0.3)',
+    accent: '#A3E635',
     cmd: 'load --backend --dataeng',
     skills: ['FastAPI', 'Flask', 'Django', 'PostgreSQL', 'Azure Cosmos DB', 'SQL Server', 'Azure Databricks', 'Redis', 'REST APIs', 'Playwright'],
   },
   {
     name: 'Cloud, DevOps & Voice AI',
     file: 'cloud-devops.sh',
-    accent: '#86EFAC', glow: 'rgba(134,239,172,0.3)',
+    accent: '#86EFAC',
     cmd: 'load --cloud --devops --voice',
     skills: ['AWS EKS', 'Kubernetes', 'Docker', 'GitHub Actions', 'Azure', 'LiveKit', 'Deepgram', 'Azure Speech', 'NVIDIA Parakeet', 'Salesforce LWC', 'Amazon ECR', 'CI/CD'],
   },
 ];
 ---
 <section id="skills" class="relative py-28 mesh-purple grid-lines noise overflow-hidden">
-  <!-- Aurora blobs -->
   <div class="blob" style="width:450px;height:450px;top:0;left:-100px;background:#4ADE80;opacity:0.5"></div>
   <div class="blob" style="width:350px;height:350px;bottom:0;right:-80px;background:#FACC15;opacity:0.4"></div>
   <div class="blob" style="width:300px;height:300px;top:40%;left:40%;background:#A3E635;opacity:0.3"></div>
@@ -41,49 +40,46 @@ const categories = [
       <span class="section-num" style="-webkit-text-stroke:2px rgba(255,255,255,0.28)">03</span>
       <div>
         <h2 class="text-4xl md:text-5xl font-bold heading-light">Skills & Stack</h2>
-        <p class="text-sm mt-1 font-mono" style="color:rgba(255,255,255,0.35)">$ saurabh --list-skills --verbose</p>
+        <p class="text-sm mt-1" style="color:rgba(255,255,255,0.35);font-family:monospace">$ saurabh --list-skills --verbose</p>
       </div>
     </div>
 
     <div class="grid md:grid-cols-2 gap-5">
       {categories.map((cat, i) => (
-        <div class={`reveal reveal-delay-${(i%2)+1} terminal-card glass-dark rounded-2xl overflow-hidden hover:shadow-2xl transition-all hover:-translate-y-1`}
-             style={`box-shadow:0 0 0 1px ${cat.accent}20`}>
+        <div class={`reveal reveal-delay-${(i % 2) + 1} glass-dark rounded-2xl overflow-hidden transition-all hover:-translate-y-1`}
+             style={`outline: 1px solid ${cat.accent}22`}>
 
           <!-- Terminal title bar -->
-          <div class="flex items-center gap-2 px-5 py-3" style="background:rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.07)">
-            <span class="w-3 h-3 rounded-full flex-shrink-0" style="background:#FF5F57"></span>
-            <span class="w-3 h-3 rounded-full flex-shrink-0" style="background:#FEBC2E"></span>
-            <span class="w-3 h-3 rounded-full flex-shrink-0" style="background:#28C840"></span>
-            <span class="ml-3 text-xs flex-1 truncate" style={`font-family:'Courier New',monospace;color:rgba(255,255,255,0.35)`}>
-              ~/skills/{cat.file}
+          <div class="flex items-center gap-2 px-5 py-3" style="background:rgba(255,255,255,0.05);border-bottom:1px solid rgba(255,255,255,0.08)">
+            <span class="w-3 h-3 rounded-full" style="background:#FF5F57;flex-shrink:0"></span>
+            <span class="w-3 h-3 rounded-full" style="background:#FEBC2E;flex-shrink:0"></span>
+            <span class="w-3 h-3 rounded-full" style="background:#28C840;flex-shrink:0"></span>
+            <span class="ml-3 text-xs" style={`font-family:monospace;color:rgba(255,255,255,0.4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap`}>
+              {`~/skills/${cat.file}`}
             </span>
           </div>
 
           <!-- Terminal body -->
           <div class="p-5">
-            <!-- Prompt line -->
-            <div class="flex items-center gap-2 mb-3 text-sm" style="font-family:'Courier New',monospace">
-              <span style={`color:${cat.accent}`}>❯</span>
-              <span style="color:rgba(255,255,255,0.35)">skill-loader</span>
-              <span style="color:rgba(255,255,255,0.6)">{cat.cmd}</span>
-            </div>
+            <!-- Prompt -->
+            <p class="text-sm mb-4" style={`font-family:monospace;color:${cat.accent}`}>
+              <span style="color:rgba(255,255,255,0.3)">❯ skill-loader </span>{cat.cmd}
+            </p>
 
-            <!-- Skills as terminal output -->
-            <div class="flex flex-wrap gap-x-0 gap-y-1 mb-4">
-              {cat.skills.map((skill, si) => (
-                <div class="flex items-center w-1/2 text-sm py-0.5 pr-2" style="font-family:'Courier New',monospace">
-                  <span class="mr-1.5 opacity-40" style="color:rgba(255,255,255,0.5)">›</span>
-                  <span style={`color:${cat.accent}`}>{skill}</span>
+            <!-- Skills grid -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 0;margin-bottom:16px">
+              {cat.skills.map(skill => (
+                <div style={`font-family:monospace;font-size:0.8rem;color:${cat.accent};padding:2px 8px 2px 0;display:flex;align-items:center;gap:6px`}>
+                  <span style="color:rgba(255,255,255,0.25);font-size:0.65rem">›</span>
+                  {skill}
                 </div>
               ))}
             </div>
 
-            <!-- Status line -->
-            <div class="text-xs pt-3 flex items-center gap-2" style={`border-top:1px solid rgba(255,255,255,0.07);font-family:'Courier New',monospace;color:rgba(255,255,255,0.3)`}>
-              <span class="w-1.5 h-1.5 rounded-full" style={`background:${cat.accent}`}></span>
+            <!-- Status -->
+            <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:10px;font-family:monospace;font-size:0.7rem;color:rgba(255,255,255,0.3);display:flex;align-items:center;gap:8px">
               <span style={`color:${cat.accent}`}>[OK]</span>
-              <span>{cat.skills.length} modules loaded · {cat.name}</span>
+              <span>{cat.skills.length} modules loaded</span>
             </div>
           </div>
         </div>
