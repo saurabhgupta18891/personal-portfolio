@@ -1,0 +1,65 @@
+---
+const stats = [
+  { value: '7+', label: 'Years Experience' },
+  { value: '20+', label: 'Projects Shipped' },
+  { value: '6K', label: 'LinkedIn Followers' },
+  { value: '500+', label: 'Connections' },
+];
+const traits = [
+  { icon: '🤖', title: 'Agentic AI', desc: 'Building autonomous AI agents using LangChain, LangGraph, MCP & A2A protocols.' },
+  { icon: '🏥', title: 'Healthcare Domain', desc: 'Deep expertise in US Healthcare, Insurance & Healthcare Electronics verticals.' },
+  { icon: '🏗️', title: 'Cloud-Native', desc: 'AWS EKS, Kubernetes, Docker — scalable production deployments from day one.' },
+  { icon: '🔬', title: 'Research-Driven', desc: 'Turning cutting-edge AI research into real enterprise products that deliver ROI.' },
+];
+---
+<section id="about" class="py-24" style="background:#F8F7F4">
+  <div class="max-w-6xl mx-auto px-6 md:px-16">
+    <div class="reveal flex items-baseline gap-4 mb-14">
+      <span class="text-6xl font-bold" style="color:#E5E7EB;font-family:'Clash Display',sans-serif">01</span>
+      <h2 class="text-3xl font-bold" style="font-family:'Clash Display',sans-serif">About Me</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+      <div class="space-y-5 reveal">
+        <p class="leading-relaxed" style="color:#6B7280">
+          I'm an <strong style="color:#1C1C2E">AI/ML Engineer with 7+ years of experience</strong> specialising in Generative AI, Agentic AI, and production ML systems. Based in <strong style="color:#1C1C2E">Delhi, India</strong>, I work on enterprise-scale AI solutions across <strong style="color:#1C1C2E">US Healthcare and Insurance</strong> domains.
+        </p>
+        <p class="leading-relaxed" style="color:#6B7280">
+          Currently at <strong style="color:#1C1C2E">Fractal</strong>, I architect intelligent systems — from real-time voice AI platforms to agentic data pipelines — using the latest in LangChain, LangGraph, MCP, and A2A protocols.
+        </p>
+        <p class="leading-relaxed" style="color:#6B7280">
+          I hold a <strong style="color:#1C1C2E">B.Tech in Computer Science</strong> and believe in building AI that is reliable, explainable, and production-ready.
+        </p>
+
+        <div class="grid grid-cols-2 gap-4 pt-4">
+          {stats.map(s => (
+            <div class="p-5 rounded-2xl border" style="background:#FFFFFF;border-color:#E5E7EB">
+              <div class="text-3xl font-bold gradient-text" style="font-family:'Clash Display',sans-serif">{s.value}</div>
+              <div class="text-sm mt-1" style="color:#6B7280">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="space-y-3 reveal">
+        {traits.map(t => (
+          <div class="flex gap-4 items-start p-4 rounded-2xl border transition-all hover:shadow-sm"
+               style="background:#FFFFFF;border-color:#E5E7EB">
+            <span class="text-xl mt-0.5 flex-shrink-0">{t.icon}</span>
+            <div>
+              <div class="font-semibold mb-0.5" style="font-family:'Clash Display',sans-serif">{t.title}</div>
+              <div class="text-sm" style="color:#6B7280">{t.desc}</div>
+            </div>
+          </div>
+        ))}
+
+        <!-- Domain badges -->
+        <div class="flex flex-wrap gap-2 pt-2">
+          {['US Healthcare', 'Insurance', 'Healthcare Electronics', 'Generative AI', 'Agentic AI', 'MCP', 'A2A Protocol'].map(d => (
+            <span class="px-3 py-1.5 rounded-full text-xs font-semibold" style="background:#EDE9FE;color:#7C3AED">{d}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,83 @@
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,700,500,400&f[]=clash-display@700,600,500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #F8F7F4;
+  --color-surface: #FFFFFF;
+  --color-ink: #1C1C2E;
+  --color-muted: #6B7280;
+  --color-border: #E5E7EB;
+  --color-purple: #7C3AED;
+  --color-purple-soft: #EDE9FE;
+  --color-coral: #F43F5E;
+  --color-coral-soft: #FFE4E8;
+  --color-cyan: #06B6D4;
+  --color-cyan-soft: #CFFAFE;
+  --color-amber: #F59E0B;
+  --color-amber-soft: #FEF3C7;
+  --color-emerald: #10B981;
+  --color-emerald-soft: #D1FAE5;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  background: #F8F7F4;
+  color: #1C1C2E;
+  font-family: 'Cabinet Grotesk', ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Clash Display', ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+.gradient-text {
+  background: linear-gradient(135deg, #7C3AED 0%, #F43F5E 50%, #F59E0B 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-border {
+  position: relative;
+  background: white;
+  border-radius: 1rem;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #7C3AED, #F43F5E, #F59E0B);
+  z-index: -1;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+/* Fade-in on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}

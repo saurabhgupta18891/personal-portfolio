@@ -1,0 +1,100 @@
+---
+const projects = [
+  {
+    title: 'LiveKit Voice Agent Platform',
+    client: 'Philips Customer Service',
+    desc: 'Real-time AI voice agent platform handling inbound SIP calls from Genesys Cloud. Two-phase design: Autonomous AI phase for caller assistance & knowledge retrieval, and Observer phase for live transcripts, agent recommendations & post-call summaries streamed to Salesforce Service Cloud.',
+    highlights: [
+      'Vendor-agnostic STT/LLM/TTS framework supporting 6+ AI providers (NVIDIA Parakeet, Azure OpenAI, vLLM/Qwen, Deepgram, Azure Speech)',
+      'AWS EKS with Kubernetes HPA autoscaling (1–10 pods), GitHub Actions CI/CD, Amazon ECR',
+      'Real-time streaming to Salesforce via LiveKit Data Channels & Lightning Web Components',
+    ],
+    stack: ['LiveKit', 'Python', 'AWS EKS', 'Kubernetes', 'Azure OpenAI', 'Deepgram', 'Salesforce LWC', 'FastAPI'],
+    accent: '#7C3AED', soft: '#EDE9FE', emoji: '🎙️',
+  },
+  {
+    title: 'Medicare Data Extraction & Validation',
+    client: 'Molina Healthcare',
+    desc: 'Agentic AI pipeline for large-scale Medicare data extraction and validation. Orchestrated browser automation and multi-step validation using Google ADK and Playwright MCP Server, with end-to-end auditable steps and consistent schema enforcement.',
+    highlights: [
+      'Agentic orchestration with Google ADK + Playwright MCP Server for browser automation',
+      'Azure Databricks for scalable data processing, Cosmos DB & SQL Server for persistence',
+      'GPT-4o-mini for intelligent data validation with structured output',
+    ],
+    stack: ['Google ADK', 'Playwright MCP', 'FastAPI', 'Azure Databricks', 'Azure Cosmos DB', 'SQL Server', 'GPT-4o-mini'],
+    accent: '#F43F5E', soft: '#FFE4E8', emoji: '🏥',
+  },
+  {
+    title: 'AI Requirements Gathering Agent',
+    client: 'Internal / Philips',
+    desc: 'Multi-agent LLM system that analyses software requirements, identifies impacted subsystems via knowledge graph traversal, and generates structured impact analysis reports — cutting requirement analysis time significantly.',
+    highlights: [
+      'Neo4j knowledge graph for subsystem dependency mapping',
+      'LangChain agents for requirement parsing and impact classification',
+      'React frontend with real-time analysis streaming',
+    ],
+    stack: ['LangChain', 'Neo4j', 'FastAPI', 'Python', 'React', 'Azure OpenAI'],
+    accent: '#06B6D4', soft: '#CFFAFE', emoji: '🤖',
+  },
+  {
+    title: 'Agentic AI Pipeline Framework',
+    client: 'Fractal',
+    desc: 'Reusable enterprise framework for building agentic AI workflows using LangGraph and MCP. Supports multi-agent coordination, tool calling, human-in-the-loop review, and seamless integration with enterprise data sources.',
+    highlights: [
+      'LangGraph stateful agent orchestration with A2A protocol support',
+      'MCP server integrations for browser, database and API tools',
+      'Human-in-the-loop review UI with accept/reject decision tracking',
+    ],
+    stack: ['LangGraph', 'MCP', 'A2A Protocol', 'Python', 'FastAPI', 'Azure'],
+    accent: '#10B981', soft: '#D1FAE5', emoji: '⚙️',
+  },
+];
+---
+<section id="projects" class="py-24" style="background:#F8F7F4">
+  <div class="max-w-6xl mx-auto px-6 md:px-16">
+    <div class="reveal flex items-baseline gap-4 mb-14">
+      <span class="text-6xl font-bold" style="color:#E5E7EB;font-family:'Clash Display',sans-serif">04</span>
+      <h2 class="text-3xl font-bold" style="font-family:'Clash Display',sans-serif">Featured Projects</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      {projects.map((p, i) => (
+        <div class="reveal group rounded-2xl p-6 border transition-all hover:-translate-y-1 hover:shadow-xl"
+             style={`background:#FFFFFF;border-color:#E5E7EB;animation-delay:${i * 0.1}s`}>
+          <!-- Header -->
+          <div class="flex items-start gap-3 mb-4">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0"
+                 style={`background:${p.soft}`}>
+              {p.emoji}
+            </div>
+            <div>
+              <h3 class="font-bold leading-snug" style="font-family:'Clash Display',sans-serif">{p.title}</h3>
+              <span class="text-xs font-semibold" style={`color:${p.accent}`}>{p.client}</span>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p class="text-sm leading-relaxed mb-4" style="color:#6B7280">{p.desc}</p>
+
+          <!-- Highlights -->
+          <ul class="space-y-1.5 mb-5">
+            {p.highlights.map(h => (
+              <li class="flex items-start gap-2 text-xs" style="color:#6B7280">
+                <span class="mt-1 w-1.5 h-1.5 rounded-full flex-shrink-0" style={`background:${p.accent}`}></span>
+                {h}
+              </li>
+            ))}
+          </ul>
+
+          <!-- Stack -->
+          <div class="flex flex-wrap gap-2">
+            {p.stack.map(s => (
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold"
+                    style={`background:${p.soft};color:${p.accent}`}>{s}</span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

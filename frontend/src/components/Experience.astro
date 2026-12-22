@@ -1,0 +1,71 @@
+---
+const jobs = [
+  {
+    role: 'Data Scientist / AI Engineer',
+    company: 'Fractal',
+    location: 'Noida, India',
+    period: '2024 — Present',
+    desc: 'Architecting enterprise GenAI and Agentic AI solutions for US Healthcare and Insurance clients. Building production LLM systems, agentic pipelines using LangGraph & MCP, and real-time AI platforms at scale.',
+    tags: ['GenAI', 'Agentic AI', 'LangGraph', 'MCP', 'A2A', 'Python', 'Azure'],
+    accent: '#7C3AED', soft: '#EDE9FE',
+  },
+  {
+    role: 'AI/ML Engineer',
+    company: 'Philips',
+    location: 'India',
+    period: '2021 — 2024',
+    desc: 'Led AI engineering for Healthcare Electronics products. Built a real-time AI voice agent platform (LiveKit + AWS EKS), vendor-agnostic LLM/STT/TTS frameworks, and agentic requirements-gathering systems integrated with Salesforce Service Cloud.',
+    tags: ['LiveKit', 'LangChain', 'AWS EKS', 'Kubernetes', 'Azure OpenAI', 'FastAPI', 'Salesforce'],
+    accent: '#F43F5E', soft: '#FFE4E8',
+  },
+  {
+    role: 'Software / Data Engineer',
+    company: 'Previous Role',
+    location: 'India',
+    period: '2018 — 2021',
+    desc: 'Full-stack development and early ML work across web and data engineering. Built predictive analytics models, REST APIs, data pipelines, and established CI/CD practices.',
+    tags: ['Python', 'Django', 'ML', 'PostgreSQL', 'AWS', 'Docker'],
+    accent: '#06B6D4', soft: '#CFFAFE',
+  },
+];
+---
+<section id="experience" class="py-24" style="background:#FFFFFF">
+  <div class="max-w-6xl mx-auto px-6 md:px-16">
+    <div class="reveal flex items-baseline gap-4 mb-14">
+      <span class="text-6xl font-bold" style="color:#E5E7EB;font-family:'Clash Display',sans-serif">02</span>
+      <h2 class="text-3xl font-bold" style="font-family:'Clash Display',sans-serif">Experience</h2>
+    </div>
+
+    <div class="space-y-5">
+      {jobs.map((job, i) => (
+        <div class="reveal rounded-2xl p-6 md:p-8 border transition-shadow hover:shadow-md"
+             style={`border-color:#E5E7EB;animation-delay:${i * 0.1}s`}>
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white text-sm font-bold flex-shrink-0"
+                   style={`background:${job.accent};font-family:'Clash Display',sans-serif`}>
+                {i + 1}
+              </div>
+              <div>
+                <h3 class="font-bold text-lg" style="font-family:'Clash Display',sans-serif">{job.role}</h3>
+                <span class="text-sm" style="color:#6B7280">{job.company} · {job.location}</span>
+              </div>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1.5 rounded-full self-start sm:self-center whitespace-nowrap"
+                  style={`background:${job.soft};color:${job.accent}`}>
+              {job.period}
+            </span>
+          </div>
+          <p class="text-sm leading-relaxed mb-4 ml-14" style="color:#6B7280">{job.desc}</p>
+          <div class="flex flex-wrap gap-2 ml-14">
+            {job.tags.map(tag => (
+              <span class="text-xs px-3 py-1 rounded-full border font-medium" style="border-color:#E5E7EB;color:#6B7280">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

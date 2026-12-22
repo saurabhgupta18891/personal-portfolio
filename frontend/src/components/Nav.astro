@@ -1,0 +1,74 @@
+---
+const links = ['About', 'Experience', 'Skills', 'Projects', 'Contact'];
+---
+<header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-6xl mx-auto px-6 md:px-16 py-4 flex items-center justify-between">
+    <a href="#hero" class="text-xl font-bold gradient-text" style="font-family:'Clash Display',sans-serif">
+      SG.
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8">
+      {links.map(link => (
+        <a href={`#${link.toLowerCase()}`}
+           class="text-sm font-medium transition-colors hover:opacity-100"
+           style="color:#6B7280">
+          {link}
+        </a>
+      ))}
+    </nav>
+
+    <a href="mailto:saurabh.gupta18891@gmail.com"
+       class="hidden md:inline-flex px-5 py-2 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-80"
+       style="background:#7C3AED">
+      Hire me ✉
+    </a>
+
+    <button id="menu-btn" class="md:hidden p-2 rounded-lg" style="color:#1C1C2E" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- Mobile drawer -->
+<div id="mobile-menu"
+     class="fixed inset-0 z-40 flex-col items-center justify-center gap-10 text-3xl font-bold hidden"
+     style="background:#F8F7F4;font-family:'Clash Display',sans-serif">
+  <button id="close-menu" class="absolute top-5 right-6 text-4xl" style="color:#6B7280">&times;</button>
+  {links.map(link => (
+    <a href={`#${link.toLowerCase()}`}
+       class="mobile-nav-link transition-colors hover:text-purple-600">
+      {link}
+    </a>
+  ))}
+</div>
+
+<script>
+  const header = document.getElementById('site-header')!;
+  const menuBtn = document.getElementById('menu-btn')!;
+  const closeBtn = document.getElementById('close-menu')!;
+  const mobileMenu = document.getElementById('mobile-menu')!;
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 30) {
+      header.style.cssText += 'backdrop-filter:blur(20px);background:rgba(248,247,244,0.9);border-bottom:1px solid #E5E7EB;';
+    } else {
+      header.style.backdropFilter = '';
+      header.style.background = '';
+      header.style.borderBottom = '';
+    }
+  });
+
+  menuBtn.addEventListener('click', () => { mobileMenu.style.display = 'flex'; });
+  closeBtn.addEventListener('click', () => { mobileMenu.style.display = 'none'; });
+  mobileMenu.querySelectorAll('.mobile-nav-link').forEach(l =>
+    l.addEventListener('click', () => { mobileMenu.style.display = 'none'; })
+  );
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
