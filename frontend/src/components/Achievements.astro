@@ -1,0 +1,135 @@
+---
+const metrics = [
+  { value: '6+',  label: 'AI Providers Integrated',   sub: 'in one voice platform' },
+  { value: '1→10',label: 'Pod Auto-Scale',             sub: 'AWS EKS Kubernetes HPA' },
+  { value: '6K+', label: 'LinkedIn Followers',         sub: 'AI community reach' },
+  { value: '3',   label: 'Enterprise Clients',         sub: 'Fractal · Philips · Molina' },
+];
+
+const highlights = [
+  {
+    icon: '🎙️',
+    title: 'Real-Time Voice AI at Scale',
+    desc: 'Architected a vendor-agnostic LiveKit voice platform integrating NVIDIA Parakeet, Azure OpenAI, Deepgram, and 3 more STT/LLM/TTS providers — deployed on AWS EKS for Philips Customer Service inbound SIP calls.',
+    tag: 'Philips · AWS EKS',
+    accent: '#4ADE80',
+    wide: true,
+  },
+  {
+    icon: '🤖',
+    title: 'Agentic AI Early Adopter',
+    desc: 'Shipped MCP + A2A protocol systems in production when most enterprises were still experimenting. Built multi-agent pipelines using LangGraph that coordinate tool calls, browser automation, and human-in-the-loop review.',
+    tag: 'MCP · A2A · LangGraph',
+    accent: '#FACC15',
+    wide: false,
+  },
+  {
+    icon: '🏥',
+    title: 'Medicare Data Automation',
+    desc: 'Replaced manual data entry workflows with an agentic Playwright + Google ADK pipeline at Molina Healthcare, processing large-scale Medicare data with GPT-4o-mini validation and full audit trails.',
+    tag: 'Molina Healthcare · Google ADK',
+    accent: '#A3E635',
+    wide: false,
+  },
+  {
+    icon: '🏆',
+    title: 'Fractal GenAI Associate',
+    desc: 'Internally certified by Fractal Analytics as a GenAI Associate — recognising expertise in building and deploying production Generative AI and Agentic AI systems for enterprise clients.',
+    tag: 'Fractal Analytics · Oct 2025',
+    accent: '#86EFAC',
+    wide: false,
+  },
+  {
+    icon: '⚡',
+    title: 'Production-First ML Systems',
+    desc: '7+ years of shipping ML and AI systems that run in production — not demos. Every project includes CI/CD, containerisation, monitoring, and failover strategies from day one.',
+    tag: 'Docker · Kubernetes · GitHub Actions',
+    accent: '#FDE047',
+    wide: false,
+  },
+  {
+    icon: '📊',
+    title: 'AI Thought Leadership',
+    desc: 'Built a following of 6K+ professionals on LinkedIn through consistent content on Generative AI, Agentic systems, and LLM engineering — connecting with the global AI practitioner community.',
+    tag: '6K+ LinkedIn · AI Community',
+    accent: '#4ADE80',
+    wide: false,
+  },
+];
+---
+<section id="achievements" class="relative py-28 overflow-hidden">
+  <!-- Unique amber-green dark gradient -->
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse at 80% 20%, rgba(250,204,21,0.45) 0%, transparent 50%), radial-gradient(ellipse at 15% 80%, rgba(74,222,128,0.4) 0%, transparent 50%), radial-gradient(ellipse at 50% 50%, rgba(163,230,53,0.15) 0%, transparent 55%), #0d1a07"></div>
+  <div class="absolute inset-0 grid-lines"></div>
+  <!-- Aurora blobs -->
+  <div class="blob" style="width:500px;height:500px;top:-80px;right:-100px;background:#FACC15;opacity:0.45"></div>
+  <div class="blob" style="width:450px;height:450px;bottom:-60px;left:-100px;background:#4ADE80;opacity:0.4"></div>
+  <div class="blob" style="width:280px;height:280px;top:45%;left:48%;background:#A3E635;opacity:0.25"></div>
+
+  <div class="max-w-6xl mx-auto px-6 md:px-16 relative z-10">
+
+    <!-- Section header -->
+    <div class="reveal flex items-center gap-6 mb-14">
+      <span class="section-num" style="-webkit-text-stroke:2px rgba(255,255,255,0.28)">05</span>
+      <div>
+        <h2 class="text-4xl md:text-5xl font-bold heading-light">Achievements</h2>
+        <p class="text-base mt-1 text-muted-light">Impact, recognition & key milestones</p>
+      </div>
+    </div>
+
+    <!-- Impact metrics strip -->
+    <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+      {metrics.map((m, i) => (
+        <div class={`reveal-delay-${i+1} glass-dark rounded-2xl p-5 text-center hover:shadow-xl transition-all hover:-translate-y-1`}>
+          <div class="text-3xl md:text-4xl font-bold mb-1" style="background:linear-gradient(135deg,#FACC15,#4ADE80);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">
+            {m.value}
+          </div>
+          <div class="font-bold text-base heading-light">{m.label}</div>
+          <div class="text-xs mt-1 text-muted-light">{m.sub}</div>
+        </div>
+      ))}
+    </div>
+
+    <!-- Achievement cards — bento grid -->
+    <div class="reveal grid md:grid-cols-2 gap-5">
+      <!-- Wide card first -->
+      {highlights.filter(h => h.wide).map(h => (
+        <div class="md:col-span-2 glass-dark rounded-3xl p-7 flex gap-5 items-start hover:shadow-2xl transition-all hover:-translate-y-1"
+             style={`border-left:4px solid ${h.accent}`}>
+          <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0"
+               style={`background:${h.accent}18;border:1px solid ${h.accent}33`}>
+            {h.icon}
+          </div>
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center gap-3 mb-2">
+              <h3 class="font-bold text-xl heading-light">{h.title}</h3>
+              <span class="text-xs font-bold px-3 py-1 rounded-full"
+                    style={`background:${h.accent}18;color:${h.accent};border:1px solid ${h.accent}33`}>
+                {h.tag}
+              </span>
+            </div>
+            <p class="text-base leading-relaxed text-muted-light">{h.desc}</p>
+          </div>
+        </div>
+      ))}
+
+      <!-- Narrow cards -->
+      {highlights.filter(h => !h.wide).map((h, i) => (
+        <div class={`reveal reveal-delay-${(i%2)+1} glass-dark rounded-3xl p-6 hover:shadow-xl transition-all hover:-translate-y-1`}
+             style={`border-top:2px solid ${h.accent}66`}>
+          <div class="flex items-start gap-4 mb-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"
+                 style={`background:${h.accent}18;border:1px solid ${h.accent}33`}>
+              {h.icon}
+            </div>
+            <div>
+              <h3 class="font-bold text-lg heading-light leading-snug">{h.title}</h3>
+              <span class="text-sm font-semibold" style={`color:${h.accent}`}>{h.tag}</span>
+            </div>
+          </div>
+          <p class="text-base leading-relaxed text-muted-light">{h.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
