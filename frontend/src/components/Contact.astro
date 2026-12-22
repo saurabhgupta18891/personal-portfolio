@@ -1,78 +1,103 @@
 ---
 ---
-<section id="contact" class="py-24 max-w-6xl mx-auto px-8 md:px-12">
-  <div class="max-w-2xl mx-auto text-center space-y-6">
-    <div class="flex items-center justify-center gap-3 mb-2">
-      <span class="text-6xl font-bold" style="color:#E5E7EB;font-family:'Clash Display',sans-serif">08</span>
-      <h2 class="text-3xl font-display font-bold">Get In Touch</h2>
+<section id="contact" class="relative py-28 overflow-hidden">
+  <!-- Rich purple-to-coral dark gradient -->
+  <div class="absolute inset-0 mesh-contact"></div>
+  <!-- Grid lines -->
+  <div class="absolute inset-0 grid-lines"></div>
+  <!-- Aurora blobs -->
+  <div class="blob" style="width:500px;height:500px;top:-80px;left:-100px;background:#7C3AED;opacity:0.5"></div>
+  <div class="blob" style="width:400px;height:400px;bottom:-60px;right:-80px;background:#F43F5E;opacity:0.4"></div>
+  <div class="blob" style="width:280px;height:280px;top:40%;right:25%;background:#F59E0B;opacity:0.2"></div>
+
+  <div class="max-w-6xl mx-auto px-6 md:px-16 relative z-10">
+    <div class="reveal max-w-2xl mx-auto text-center mb-14">
+      <div class="flex items-center justify-center gap-6 mb-4">
+        <span class="section-num" style="-webkit-text-stroke-color:rgba(255,255,255,0.08)">08</span>
+        <h2 class="text-4xl md:text-5xl font-bold heading-light">Get In Touch</h2>
+      </div>
+      <p class="text-muted-light text-base leading-relaxed">
+        Have a project in mind, a question, or just want to connect? I'd love to hear from you.
+      </p>
     </div>
-    <p class="text-[var(--color-muted)]">
-      Have a project in mind, a question, or just want to connect? I'd love to hear from you.
-    </p>
-  </div>
 
-  <div class="max-w-xl mx-auto mt-10">
-    <form id="contact-form" class="space-y-4 p-8 rounded-2xl bg-white border border-[var(--color-border)] shadow-sm">
-      <div class="grid sm:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-sm font-medium mb-1">Name</label>
-          <input
-            type="text" name="name" required
-            class="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] text-sm focus:outline-none focus:border-[var(--color-purple)] transition-colors"
-            placeholder="Your name"
-          />
+    <div class="reveal reveal-delay-1 max-w-xl mx-auto">
+      <form id="contact-form" class="glass-dark rounded-3xl p-8 space-y-5">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold mb-2 text-muted-light uppercase tracking-widest">Name</label>
+            <input
+              type="text" name="name" required
+              class="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/30 focus:outline-none transition-all"
+              style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);focus-border:rgba(167,139,250,0.6)"
+              placeholder="Your name"
+            />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-2 text-muted-light uppercase tracking-widest">Email</label>
+            <input
+              type="email" name="email" required
+              class="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/30 focus:outline-none transition-all"
+              style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12)"
+              placeholder="you@example.com"
+            />
+          </div>
         </div>
         <div>
-          <label class="block text-sm font-medium mb-1">Email</label>
-          <input
-            type="email" name="email" required
-            class="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] text-sm focus:outline-none focus:border-[var(--color-purple)] transition-colors"
-            placeholder="you@example.com"
-          />
+          <label class="block text-xs font-bold mb-2 text-muted-light uppercase tracking-widest">Message</label>
+          <textarea
+            name="message" required rows="5"
+            class="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/30 focus:outline-none transition-all resize-none"
+            style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12)"
+            placeholder="Tell me about your project or just say hi..."
+          ></textarea>
         </div>
-      </div>
-      <div>
-        <label class="block text-sm font-medium mb-1">Message</label>
-        <textarea
-          name="message" required rows="5"
-          class="w-full px-4 py-3 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] text-sm focus:outline-none focus:border-[var(--color-purple)] transition-colors resize-none"
-          placeholder="Tell me about your project or just say hi..."
-        ></textarea>
-      </div>
-      <button
-        type="submit"
-        class="w-full py-3 rounded-xl bg-[var(--color-text)] text-white font-medium hover:opacity-80 transition-opacity"
-      >
-        Send message →
-      </button>
-      <p id="form-status" class="text-center text-sm hidden"></p>
-    </form>
+        <button
+          type="submit"
+          class="w-full py-3.5 rounded-xl font-bold text-white transition-all hover:-translate-y-0.5"
+          style="background:linear-gradient(135deg,#7C3AED,#F43F5E);box-shadow:0 8px 32px rgba(124,58,237,0.4)"
+        >
+          Send Message →
+        </button>
+        <p id="form-status" class="text-center text-sm hidden text-muted-light"></p>
+      </form>
 
-    <div class="flex justify-center gap-6 mt-8 text-sm text-[var(--color-muted)]">
-      <a href="mailto:saurabh.gupta18891@gmail.com" class="hover:text-[var(--color-purple)] transition-colors">
-        saurabh.gupta18891@gmail.com
-      </a>
-      <span>·</span>
-      <a href="https://linkedin.com/in/saurabhgupta18891" target="_blank" rel="noopener" class="hover:text-[var(--color-purple)] transition-colors">
-        LinkedIn
-      </a>
-      <span>·</span>
-      <a href="https://github.com/saurabhgupta18891" target="_blank" rel="noopener" class="hover:text-[var(--color-purple)] transition-colors">
-        GitHub
-      </a>
+      <!-- Social links -->
+      <div class="reveal reveal-delay-2 flex justify-center gap-6 mt-8 text-sm">
+        <a href="mailto:saurabh.gupta18891@gmail.com"
+           class="text-muted-light hover:text-white transition-colors flex items-center gap-2">
+          <span>✉</span> Email
+        </a>
+        <span class="text-muted-light">·</span>
+        <a href="https://linkedin.com/in/saurabhgupta18891" target="_blank" rel="noopener"
+           class="text-muted-light hover:text-white transition-colors flex items-center gap-2">
+          <span>🔗</span> LinkedIn
+        </a>
+        <span class="text-muted-light">·</span>
+        <a href="https://github.com/saurabhgupta18891" target="_blank" rel="noopener"
+           class="text-muted-light hover:text-white transition-colors flex items-center gap-2">
+          <span>⌥</span> GitHub
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
 <script>
   const form = document.getElementById('contact-form') as HTMLFormElement;
-  const status = document.getElementById('form-status')!;
+  const statusEl = document.getElementById('form-status')!;
+
+  // Input focus glow
+  form.querySelectorAll('input, textarea').forEach(el => {
+    el.addEventListener('focus', () => (el as HTMLElement).style.borderColor = 'rgba(167,139,250,0.6)');
+    el.addEventListener('blur', () => (el as HTMLElement).style.borderColor = 'rgba(255,255,255,0.12)');
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
     btn.disabled = true;
-    btn.textContent = 'Sending...';
+    btn.textContent = 'Sending…';
 
     try {
       const res = await fetch('/api/contact', {
@@ -81,19 +106,19 @@
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
       if (res.ok) {
-        status.textContent = '✓ Message sent! I\'ll get back to you soon.';
-        status.className = 'text-center text-sm text-[var(--color-green)]';
+        statusEl.textContent = '✓ Message sent! I\'ll get back to you soon.';
+        statusEl.style.color = '#34D399';
         form.reset();
       } else {
         throw new Error();
       }
     } catch {
-      status.textContent = '✕ Something went wrong. Please email me directly.';
-      status.className = 'text-center text-sm text-[var(--color-coral)]';
+      statusEl.textContent = '✕ Something went wrong. Please email me directly.';
+      statusEl.style.color = '#FB7185';
     } finally {
-      status.classList.remove('hidden');
+      statusEl.classList.remove('hidden');
       btn.disabled = false;
-      btn.textContent = 'Send message →';
+      btn.textContent = 'Send Message →';
     }
   });
 </script>

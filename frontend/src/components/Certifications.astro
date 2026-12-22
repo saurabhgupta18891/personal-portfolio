@@ -4,61 +4,67 @@ const certs = [
     title: 'GenAI Associate',
     issuer: 'Fractal Analytics',
     date: 'Oct 2025',
-    color: 'var(--color-purple)',
-    bg: 'var(--color-purple-light)',
+    accent: '#A78BFA', glow: 'rgba(167,139,250,0.3)',
     emoji: '🤖',
   },
   {
     title: 'Post Graduate Program in Data Analytics',
     issuer: 'Imarticus Learning',
-    date: '—',
-    color: 'var(--color-coral)',
-    bg: 'var(--color-coral-light)',
+    date: null,
+    accent: '#FB7185', glow: 'rgba(251,113,133,0.3)',
     emoji: '📊',
   },
   {
     title: 'Machine Learning',
     issuer: 'Coursera',
     date: 'May 2019',
-    color: 'var(--color-cyan)',
-    bg: 'var(--color-cyan-light)',
+    accent: '#22D3EE', glow: 'rgba(34,211,238,0.3)',
     emoji: '🧠',
   },
   {
     title: 'Generative AI: Evolution of Thoughtful Online Search',
     issuer: 'LinkedIn',
     date: 'Mar 2025',
-    color: 'var(--color-amber)',
-    bg: 'var(--color-amber-light)',
+    accent: '#FCD34D', glow: 'rgba(252,211,77,0.3)',
     emoji: '🔍',
   },
   {
     title: 'What Is Generative AI?',
     issuer: 'LinkedIn',
     date: 'Mar 2025',
-    color: 'var(--color-green)',
-    bg: 'var(--color-green-light)',
+    accent: '#34D399', glow: 'rgba(52,211,153,0.3)',
     emoji: '✨',
   },
 ];
 ---
-<section id="certifications" class="py-24 bg-white">
-  <div class="max-w-6xl mx-auto px-8 md:px-12">
-    <div class="flex items-center gap-3 mb-12">
-      <span class="text-6xl font-bold" style="color:#E5E7EB;font-family:'Clash Display',sans-serif">07</span>
-      <h2 class="text-3xl font-display font-bold">Certifications</h2>
+<section id="certifications" class="relative py-24 overflow-hidden">
+  <!-- Deep indigo-to-rose gradient background -->
+  <div class="absolute inset-0" style="background:radial-gradient(ellipse at 70% 20%, rgba(124,58,237,0.5) 0%, transparent 50%), radial-gradient(ellipse at 20% 80%, rgba(244,63,94,0.4) 0%, transparent 50%), radial-gradient(ellipse at 50% 50%, rgba(6,182,212,0.15) 0%, transparent 55%), #0a0520"></div>
+  <!-- Grid lines -->
+  <div class="absolute inset-0 grid-lines"></div>
+  <!-- Aurora blobs -->
+  <div class="blob" style="width:450px;height:450px;top:-60px;left:-80px;background:#7C3AED;opacity:0.45"></div>
+  <div class="blob" style="width:350px;height:350px;bottom:-40px;right:-60px;background:#F43F5E;opacity:0.35"></div>
+
+  <div class="max-w-6xl mx-auto px-6 md:px-16 relative z-10">
+    <div class="reveal flex items-center gap-6 mb-12">
+      <span class="section-num" style="-webkit-text-stroke-color:rgba(255,255,255,0.08)">07</span>
+      <h2 class="text-4xl md:text-5xl font-bold heading-light">Certifications</h2>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {certs.map(cert => (
+      {certs.map((cert, i) => (
         <div
-          class="p-5 rounded-2xl border border-[var(--color-border)] hover:shadow-md transition-shadow flex gap-4 items-start"
-          style={`background: ${cert.bg}`}
+          class={`reveal reveal-delay-${(i%3)+1} glass-dark rounded-2xl p-5 hover:shadow-xl transition-all hover:-translate-y-1 flex gap-4 items-start`}
+          style={`border:1px solid ${cert.accent}25`}
         >
-          <span class="text-2xl mt-0.5">{cert.emoji}</span>
+          <div class="w-11 h-11 rounded-xl flex items-center justify-center text-2xl flex-shrink-0"
+               style={`background:${cert.accent}18;border:1px solid ${cert.accent}33`}>
+            {cert.emoji}
+          </div>
           <div>
-            <div class="font-semibold text-sm leading-snug mb-1" style={`color: ${cert.color}`}>{cert.title}</div>
-            <div class="text-xs text-[var(--color-muted)]">{cert.issuer}</div>
-            {cert.date !== '—' && <div class="text-xs text-[var(--color-muted)] mt-0.5">{cert.date}</div>}
+            <div class="font-bold text-sm leading-snug mb-1 heading-light">{cert.title}</div>
+            <div class="text-xs text-muted-light">{cert.issuer}</div>
+            {cert.date && <div class="text-xs mt-1 font-semibold" style={`color:${cert.accent}`}>{cert.date}</div>}
           </div>
         </div>
       ))}

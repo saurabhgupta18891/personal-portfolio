@@ -22,7 +22,17 @@ import Contact from '../components/Contact.astro';
     <Certifications />
     <Contact />
   </main>
-  <footer class="py-8 text-center text-sm border-t" style="color:#6B7280;border-color:#E5E7EB">
-    <p>© 2026 <span class="gradient-text font-semibold">Saurabh Gupta</span> · AI/ML Engineer · Delhi, India</p>
+  <footer class="py-10 text-center text-sm" style="border-top:1px solid rgba(0,0,0,0.06);color:#9CA3AF">
+    <p>© 2026 <span class="gradient-text font-bold">Saurabh Gupta</span> · AI/ML Engineer · Delhi, India</p>
+    <p class="mt-1 text-xs" style="color:#D1D5DB">Built with Astro + Tailwind · Deployed on Cloudflare Pages</p>
   </footer>
+
+  <script>
+    // Global scroll-reveal (for sections that don't have their own observer)
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
 </Layout>

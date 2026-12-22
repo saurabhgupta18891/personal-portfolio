@@ -1,89 +1,137 @@
 ---
 ---
-<section id="hero" class="relative min-h-screen flex items-center pt-20" style="overflow:clip">
-  <!-- Blobs (inline bg so colour always renders) -->
-  <div class="blob w-[500px] h-[500px] top-0 -left-32" style="background:#7C3AED"></div>
-  <div class="blob w-96 h-96 top-20 right-0" style="background:#F43F5E"></div>
-  <div class="blob w-72 h-72 bottom-10 left-1/3" style="background:#06B6D4"></div>
+<!-- Scroll progress bar -->
+<div id="progress-bar"></div>
 
-  <div class="max-w-6xl mx-auto px-6 md:px-16 w-full grid md:grid-cols-2 gap-16 items-center">
+<section id="hero" class="relative min-h-screen flex items-center pt-24" style="overflow:clip;background:linear-gradient(160deg,#f8f4ff 0%,#fff5f7 40%,#f0fbff 100%)">
+
+  <!-- Animated aurora blobs -->
+  <div class="blob" style="width:600px;height:600px;top:-100px;left:-150px;background:#7C3AED"></div>
+  <div class="blob" style="width:450px;height:450px;top:100px;right:-100px;background:#F43F5E"></div>
+  <div class="blob" style="width:350px;height:350px;bottom:0;left:40%;background:#06B6D4"></div>
+
+  <!-- Dot grid overlay -->
+  <div class="dot-grid absolute inset-0 pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto px-6 md:px-16 w-full grid md:grid-cols-2 gap-16 items-center relative z-10">
 
     <!-- Left -->
-    <div class="space-y-7">
-      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-semibold" style="background:#EDE9FE;color:#7C3AED">
+    <div class="space-y-8">
+
+      <!-- Badge -->
+      <div class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-semibold" style="color:#7C3AED">
         <span class="w-2 h-2 rounded-full animate-pulse" style="background:#7C3AED"></span>
         Open to opportunities
-      </span>
-
-      <h1 class="text-5xl md:text-[5.5rem] font-bold leading-[1.05]" style="font-family:'Clash Display',sans-serif">
-        Hi, I'm<br/>
-        <span class="gradient-text">Saurabh</span><br/>
-        <span class="gradient-text">Gupta</span>
-      </h1>
-
-      <p class="text-lg leading-relaxed max-w-sm" style="color:#6B7280">
-        AI/ML Engineer · 7+ years building GenAI, Agentic AI & LLM systems across <strong style="color:#1C1C2E">US Healthcare & Insurance</strong> domains.
-      </p>
-
-      <div class="flex flex-wrap gap-3 pt-1">
-        <a href="#projects"
-           class="px-7 py-3 rounded-full font-semibold text-white transition-opacity hover:opacity-80"
-           style="background:#1C1C2E">
-          View my work
-        </a>
-        <a href="/cv.pdf"
-           class="px-7 py-3 rounded-full font-semibold transition-all hover:border-purple-600"
-           style="border:1.5px solid #E5E7EB">
-          Download CV ↓
-        </a>
       </div>
 
-      <div class="flex gap-5 pt-1">
+      <!-- Headline -->
+      <div class="reveal reveal-delay-1 space-y-1">
+        <p class="text-xl font-semibold" style="color:#6B7280">Hi, I'm</p>
+        <h1 class="text-6xl md:text-8xl font-bold gradient-text" style="line-height:1.0">
+          Saurabh<br/>Gupta
+        </h1>
+      </div>
+
+      <!-- Typewriter role -->
+      <div class="reveal reveal-delay-2 text-xl md:text-2xl font-semibold" style="color:#374151;min-height:2rem">
+        <span id="typewriter"></span><span class="cursor"></span>
+      </div>
+
+      <!-- Description -->
+      <p class="reveal reveal-delay-2 text-base leading-relaxed max-w-sm" style="color:#6B7280">
+        7+ years crafting production AI systems across <strong style="color:#0f0f0f">US Healthcare & Insurance</strong> — from voice agents to agentic data pipelines.
+      </p>
+
+      <!-- CTAs -->
+      <div class="reveal reveal-delay-3 flex flex-wrap gap-3">
+        <a href="#projects" class="btn-primary">View my work</a>
+        <a href="/cv.pdf" class="btn-outline">Download CV ↓</a>
+      </div>
+
+      <!-- Socials -->
+      <div class="reveal reveal-delay-3 flex gap-5">
         <a href="https://github.com/saurabhgupta18891" target="_blank" rel="noopener" aria-label="GitHub"
-           class="transition-opacity hover:opacity-60" style="color:#6B7280">
+           class="transition-all hover:scale-110" style="color:#6B7280">
           <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
         </a>
         <a href="https://linkedin.com/in/saurabhgupta18891" target="_blank" rel="noopener" aria-label="LinkedIn"
-           class="transition-opacity hover:opacity-60" style="color:#6B7280">
+           class="transition-all hover:scale-110" style="color:#6B7280">
           <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
         </a>
       </div>
     </div>
 
-    <!-- Right — real photo + chips -->
-    <div class="hidden md:flex items-center justify-center">
+    <!-- Right — photo with glow ring + floating chips -->
+    <div class="hidden md:flex items-center justify-center reveal reveal-delay-2">
       <div class="relative">
-        <!-- Photo with gradient ring -->
-        <div class="rounded-3xl p-1 shadow-2xl" style="background:linear-gradient(135deg,#7C3AED,#F43F5E,#F59E0B)">
+        <div class="glow-border">
           <img
             src="/profile.jpg"
-            alt="Saurabh Gupta — AI/ML Engineer"
-            width="300"
-            height="350"
-            class="rounded-[1.25rem] object-cover object-top"
-            style="width:300px;height:350px"
+            alt="Saurabh Gupta"
+            width="300" height="360"
+            class="rounded-[1.3rem] block"
+            style="width:300px;height:360px;object-fit:cover;object-position:top"
           />
         </div>
-        <!-- Chips -->
-        <div class="absolute -top-4 left-1/2 -translate-x-1/2 px-3 py-2 bg-white rounded-xl shadow-lg text-sm font-semibold flex items-center gap-2 whitespace-nowrap">
+        <!-- Floating glass chips -->
+        <div class="absolute -top-5 left-1/2 -translate-x-1/2 glass px-4 py-2 rounded-2xl text-sm font-bold whitespace-nowrap shadow-lg" style="color:#7C3AED">
           🤖 LLM & GenAI
         </div>
-        <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 px-3 py-2 bg-white rounded-xl shadow-lg text-sm font-semibold flex items-center gap-2 whitespace-nowrap">
-          🐍 Python Expert
+        <div class="absolute -bottom-5 left-1/2 -translate-x-1/2 glass px-4 py-2 rounded-2xl text-sm font-bold whitespace-nowrap shadow-lg" style="color:#F43F5E">
+          🏥 US Healthcare
         </div>
-        <div class="absolute top-1/2 -translate-y-1/2 -right-6 px-3 py-2 bg-white rounded-xl shadow-lg text-sm font-semibold flex items-center gap-2 whitespace-nowrap">
-          ☁️ Cloud
+        <div class="absolute top-1/2 -translate-y-1/2 -right-8 glass px-3 py-2 rounded-2xl text-sm font-bold whitespace-nowrap shadow-lg" style="color:#06B6D4">
+          ☁️ AWS / Azure
         </div>
-        <div class="absolute top-1/2 -translate-y-1/2 -left-6 px-3 py-2 bg-white rounded-xl shadow-lg text-sm font-semibold flex items-center gap-2 whitespace-nowrap">
-          📊 Data
+        <div class="absolute top-1/2 -translate-y-1/2 -left-8 glass px-3 py-2 rounded-2xl text-sm font-bold whitespace-nowrap shadow-lg" style="color:#F59E0B">
+          🐍 Python
         </div>
       </div>
     </div>
   </div>
 
   <!-- Scroll hint -->
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-xs animate-bounce" style="color:#6B7280">
-    <span>scroll</span>
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M3 8l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 animate-bounce" style="color:#9CA3AF;font-size:0.7rem;letter-spacing:0.1em">
+    SCROLL
+    <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M8 3v10M4 9l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </div>
 </section>
+
+<script>
+  // ── Scroll progress bar ──
+  const bar = document.getElementById('progress-bar')!;
+  window.addEventListener('scroll', () => {
+    const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    bar.style.width = pct + '%';
+  });
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Typewriter ──
+  const roles = [
+    'AI / ML Engineer',
+    'Generative AI Architect',
+    'Agentic AI Builder',
+    'LLM Systems Engineer',
+    'Data Scientist',
+  ];
+  const el = document.getElementById('typewriter')!;
+  let ri = 0, ci = 0, deleting = false;
+  function type() {
+    const role = roles[ri];
+    if (!deleting) {
+      el.textContent = role.slice(0, ++ci);
+      if (ci === role.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      el.textContent = role.slice(0, --ci);
+      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+    }
+    setTimeout(type, deleting ? 45 : 90);
+  }
+  type();
+</script>
