@@ -66,11 +66,11 @@ const projects = [
 
     <div class="grid md:grid-cols-2 gap-6">
       {projects.map((p, i) => (
-        <div class={`reveal reveal-delay-${(i%2)+1} ${p.featured ? 'spin-border-wrap' : ''}`}>
+        <div class={`reveal reveal-delay-${(i%2)+1}`}>
         <div
           class={`tilt-card glass-dark rounded-3xl p-7 cursor-pointer group transition-all h-full`}
           data-glow={p.glow}
-          style={`border:1px solid ${p.featured ? 'transparent' : p.accent+'25'}`}
+          style={`border:1px solid ${p.accent}25`}
         >
           <div class="flex items-start gap-4 mb-5">
             <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0 group-hover:scale-110 transition-transform"
