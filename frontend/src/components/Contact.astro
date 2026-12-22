@@ -103,16 +103,18 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       });
-      if (res.ok) {
+      const data = await res.json();
+      if (res.ok && data.success) {
         statusEl.textContent = '✓ Message sent! I\'ll get back to you soon.';
-        statusEl.style.color = '#34D399';
+        statusEl.style.color = '#4ADE80';
         form.reset();
       } else {
-        throw new Error();
+        statusEl.textContent = `✕ ${data.error || 'Something went wrong. Please email me directly.'}`;
+        statusEl.style.color = '#FCA5A5';
       }
     } catch {
-      statusEl.textContent = '✕ Something went wrong. Please email me directly.';
-      statusEl.style.color = '#FB7185';
+      statusEl.textContent = '✕ Network error. Please email saurabh.gupta18891@gmail.com directly.';
+      statusEl.style.color = '#FCA5A5';
     } finally {
       statusEl.classList.remove('hidden');
       btn.disabled = false;
