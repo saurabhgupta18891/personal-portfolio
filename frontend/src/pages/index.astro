@@ -10,15 +10,18 @@ import Achievements from '../components/Achievements.astro';
 import Education from '../components/Education.astro';
 import Certifications from '../components/Certifications.astro';
 import Contact from '../components/Contact.astro';
+import Marquee from '../components/Marquee.astro';
 ---
 <Layout>
   <Nav />
-  <main class="flex flex-col gap-3 md:gap-5">
+  <main class="flex flex-col gap-0">
     <Hero />
+    <Marquee />
     <About />
     <Experience />
     <Skills />
     <Projects />
+    <Marquee />
     <Achievements />
     <Education />
     <Certifications />

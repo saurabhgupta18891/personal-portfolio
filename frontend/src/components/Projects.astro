@@ -2,6 +2,7 @@
 const projects = [
   {
     title: 'LiveKit Voice Agent Platform',
+    featured: true,
     client: 'Philips Customer Service',
     desc: 'Real-time AI voice agent platform for inbound SIP calls from Genesys Cloud. Two-phase: Autonomous AI for caller assistance & knowledge retrieval, Observer for live transcripts and agent recommendations streamed to Salesforce.',
     highlights: [
@@ -14,6 +15,7 @@ const projects = [
   },
   {
     title: 'Medicare Data Extraction & Validation',
+    featured: true,
     client: 'Molina Healthcare',
     desc: 'Agentic AI pipeline for large-scale Medicare data extraction and validation using browser automation orchestrated by Google ADK and Playwright MCP Server, with fully auditable steps.',
     highlights: [
@@ -64,10 +66,11 @@ const projects = [
 
     <div class="grid md:grid-cols-2 gap-6">
       {projects.map((p, i) => (
+        <div class={`reveal reveal-delay-${(i%2)+1} ${p.featured ? 'spin-border-wrap' : ''}`}>
         <div
-          class={`reveal reveal-delay-${(i%2)+1} tilt-card glass-dark rounded-3xl p-7 cursor-pointer group transition-all`}
+          class={`tilt-card glass-dark rounded-3xl p-7 cursor-pointer group transition-all h-full`}
           data-glow={p.glow}
-          style={`border:1px solid ${p.accent}25`}
+          style={`border:1px solid ${p.featured ? 'transparent' : p.accent+'25'}`}
         >
           <div class="flex items-start gap-4 mb-5">
             <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0 group-hover:scale-110 transition-transform"
@@ -95,10 +98,29 @@ const projects = [
             ))}
           </div>
         </div>
+        </div>
       ))}
     </div>
   </div>
 </section>
+
+<style>
+  @property --spin-angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+  .spin-border-wrap {
+    position: relative;
+    border-radius: 1.5rem;
+    padding: 2px;
+    background: conic-gradient(from var(--spin-angle), #4ADE80, #FACC15, #A3E635, #4ADE80);
+    animation: spin-angle 4s linear infinite;
+  }
+  @keyframes spin-angle {
+    to { --spin-angle: 360deg; }
+  }
+</style>
 
 <script>
   document.querySelectorAll<HTMLElement>('.tilt-card').forEach(card => {
