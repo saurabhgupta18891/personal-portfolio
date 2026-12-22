@@ -51,19 +51,19 @@ const jobs = [
                 <span style={`color:${job.accent}`}>{String(i+1).padStart(2,'0')}</span>
               </div>
               <div>
-                <h3 class="font-bold text-lg heading-light">{job.role}</h3>
-                <span class="text-sm font-medium text-muted-light">{job.company} · {job.location}</span>
+                <h3 class="font-bold text-xl heading-light">{job.role}</h3>
+                <span class="text-base font-medium text-muted-light">{job.company} · {job.location}</span>
               </div>
             </div>
-            <span class="text-xs font-bold px-4 py-1.5 rounded-full self-start sm:self-center whitespace-nowrap"
+            <span class="text-sm font-bold px-4 py-1.5 rounded-full self-start sm:self-center whitespace-nowrap"
                   style={`background:${job.accent}22;color:${job.accent};border:1px solid ${job.accent}44`}>
               {job.period}
             </span>
           </div>
-          <p class="text-sm leading-relaxed mb-4 text-muted-light" style="margin-left:3.75rem">{job.desc}</p>
+          <p class="text-base leading-relaxed mb-4 text-muted-light" style="margin-left:3.75rem">{job.desc}</p>
           <div class="flex flex-wrap gap-2" style="margin-left:3.75rem">
             {job.tags.map(tag => (
-              <span class="text-xs px-3 py-1 rounded-full font-semibold"
+              <span class="text-sm px-3 py-1 rounded-full font-semibold"
                     style={`background:${job.accent}18;color:${job.accent};border:1px solid ${job.accent}33`}>
                 {tag}
               </span>

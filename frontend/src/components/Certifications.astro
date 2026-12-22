@@ -62,9 +62,9 @@ const certs = [
             {cert.emoji}
           </div>
           <div>
-            <div class="font-bold text-sm leading-snug mb-1 heading-light">{cert.title}</div>
-            <div class="text-xs text-muted-light">{cert.issuer}</div>
-            {cert.date && <div class="text-xs mt-1 font-semibold" style={`color:${cert.accent}`}>{cert.date}</div>}
+            <div class="font-bold text-base leading-snug mb-1 heading-light">{cert.title}</div>
+            <div class="text-sm text-muted-light">{cert.issuer}</div>
+            {cert.date && <div class="text-sm mt-1 font-semibold" style={`color:${cert.accent}`}>{cert.date}</div>}
           </div>
         </div>
       ))}

@@ -28,7 +28,7 @@ const traits = [
       <span class="section-num">01</span>
       <div>
         <h2 class="text-4xl md:text-5xl font-bold">About Me</h2>
-        <p class="text-sm mt-1" style="color:#6B7280">AI/ML Engineer · Delhi, India</p>
+        <p class="text-base mt-1" style="color:#6B7280">AI/ML Engineer · Delhi, India</p>
       </div>
     </div>
 
@@ -58,9 +58,9 @@ const traits = [
 
         <!-- Identity block -->
         <div class="reveal reveal-delay-1 glass rounded-2xl p-5 mt-8">
-          <div class="font-bold text-lg" style="color:#0f0f0f">Saurabh Gupta</div>
-          <div class="text-sm font-semibold mt-0.5" style="color:#16A34A">AI / ML Engineer</div>
-          <div class="mt-3 space-y-1.5 text-sm" style="color:#6B7280">
+          <div class="font-bold text-xl" style="color:#0f0f0f">Saurabh Gupta</div>
+          <div class="text-base font-semibold mt-0.5" style="color:#16A34A">AI / ML Engineer</div>
+          <div class="mt-3 space-y-1.5 text-base" style="color:#6B7280">
             <div class="flex items-center gap-2">
               <span>📍</span> Delhi, India
             </div>
@@ -93,7 +93,7 @@ const traits = [
               <div class="text-3xl font-bold" style="color:#16A34A" data-counter={s.value} data-suffix={s.suffix}>
                 0{s.suffix}
               </div>
-              <div class="text-xs mt-0.5" style="color:#9CA3AF">{s.label}</div>
+              <div class="text-sm mt-0.5" style="color:#9CA3AF">{s.label}</div>
             </div>
           ))}
         </div>
@@ -104,7 +104,7 @@ const traits = [
 
         <!-- Punchy headline -->
         <div class="reveal">
-          <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:#A3E635">What I do</p>
+          <p class="text-sm font-bold uppercase tracking-widest mb-3" style="color:#A3E635">What I do</p>
           <h3 class="text-2xl md:text-3xl font-bold leading-snug" style="color:#0f0f0f">
             I build AI systems<br/>
             <span style="background:linear-gradient(135deg,#4ADE80,#FACC15);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">that actually ship.</span>
@@ -124,8 +124,8 @@ const traits = [
                  style="border-left:3px solid #4ADE8033">
               <span class="text-xl mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform">{t.icon}</span>
               <div>
-                <div class="font-bold text-sm mb-0.5" style="color:#0f0f0f">{t.title}</div>
-                <div class="text-xs leading-relaxed" style="color:#6B7280">{t.desc}</div>
+                <div class="font-bold text-base mb-0.5" style="color:#0f0f0f">{t.title}</div>
+                <div class="text-sm leading-relaxed" style="color:#6B7280">{t.desc}</div>
               </div>
             </div>
           ))}
@@ -133,10 +133,10 @@ const traits = [
 
         <!-- Domain badges -->
         <div class="reveal reveal-delay-2">
-          <p class="text-xs font-bold uppercase tracking-widest mb-3" style="color:#9CA3AF">Domain Focus</p>
+          <p class="text-sm font-bold uppercase tracking-widest mb-3" style="color:#9CA3AF">Domain Focus</p>
           <div class="flex flex-wrap gap-2">
             {['US Healthcare','Insurance','Healthcare Electronics','Generative AI','Agentic AI','MCP','A2A Protocol','LangGraph','LangChain'].map(d => (
-              <span class="px-3 py-1.5 rounded-full text-xs font-bold transition-all hover:scale-105 cursor-default"
+              <span class="px-3 py-1.5 rounded-full text-sm font-bold transition-all hover:scale-105 cursor-default"
                     style="background:linear-gradient(135deg,#DCFCE7,#FEF9C3);color:#16A34A;border:1px solid #BBF7D0">
                 {d}
               </span>
@@ -146,8 +146,8 @@ const traits = [
 
         <!-- Currently working on -->
         <div class="reveal reveal-delay-2 glass rounded-2xl p-5" style="border-left:3px solid #FACC15">
-          <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#CA8A04">Currently Working On</p>
-          <p class="text-sm leading-relaxed" style="color:#374151">
+          <p class="text-sm font-bold uppercase tracking-widest mb-2" style="color:#CA8A04">Currently Working On</p>
+          <p class="text-base leading-relaxed" style="color:#374151">
             Enterprise agentic pipelines at <strong>Fractal</strong> using LangGraph + MCP for US Healthcare clients. Building human-in-the-loop AI workflows with real-time streaming and structured output validation.
           </p>
         </div>

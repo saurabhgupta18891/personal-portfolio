@@ -75,14 +75,14 @@ const projects = [
               {p.emoji}
             </div>
             <div>
-              <h3 class="font-bold text-lg leading-snug heading-light">{p.title}</h3>
-              <span class="text-xs font-bold" style={`color:${p.accent}`}>{p.client}</span>
+              <h3 class="font-bold text-xl leading-snug heading-light">{p.title}</h3>
+              <span class="text-sm font-bold" style={`color:${p.accent}`}>{p.client}</span>
             </div>
           </div>
-          <p class="text-sm leading-relaxed mb-5 text-muted-light">{p.desc}</p>
+          <p class="text-base leading-relaxed mb-5 text-muted-light">{p.desc}</p>
           <ul class="space-y-2 mb-6">
             {p.highlights.map(h => (
-              <li class="flex items-start gap-2.5 text-xs text-muted-light">
+              <li class="flex items-start gap-2.5 text-sm text-muted-light">
                 <span class="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={`background:${p.accent};box-shadow:0 0 6px ${p.glow}`}></span>
                 {h}
               </li>
@@ -90,7 +90,7 @@ const projects = [
           </ul>
           <div class="flex flex-wrap gap-2">
             {p.stack.map(s => (
-              <span class="px-2.5 py-1 rounded-lg text-xs font-bold"
+              <span class="px-2.5 py-1 rounded-lg text-sm font-bold"
                     style={`background:${p.accent}18;color:${p.accent};border:1px solid ${p.accent}33`}>{s}</span>
             ))}
           </div>
