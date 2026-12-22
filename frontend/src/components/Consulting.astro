@@ -1,0 +1,112 @@
+---
+const services = [
+  {
+    icon: '🤖',
+    title: 'AI/ML Consulting',
+    desc: 'End-to-end guidance on implementing Generative AI, Agentic pipelines, and production ML systems in your organisation. From architecture design to deployment.',
+    points: ['LLM & RAG architecture', 'Agentic workflow design', 'Production ML strategy', 'Tech stack selection'],
+    accent: '#4ADE80',
+    cta: 'Book a Consultation',
+  },
+  {
+    icon: '🧭',
+    title: 'Career Guidance',
+    desc: 'Personalised roadmap for AI/ML engineers looking to level up — whether you are transitioning into AI, preparing for senior roles, or targeting top-tier companies.',
+    points: ['Resume & portfolio review', 'Interview preparation', 'Career path planning', 'Skill gap analysis'],
+    accent: '#FACC15',
+    cta: 'Get Guidance',
+  },
+  {
+    icon: '🎓',
+    title: 'Skills Training',
+    desc: '1-on-1 hands-on training sessions in LangChain, LangGraph, MCP, RAG systems, FastAPI, and cloud deployment — tailored to your pace and goals.',
+    points: ['LangChain / LangGraph', 'RAG & Vector DBs', 'FastAPI + AWS/Azure', 'Agentic AI development'],
+    accent: '#A3E635',
+    cta: 'Start Training',
+  },
+];
+---
+
+<section id="consulting" class="relative py-28 overflow-hidden" style="background:radial-gradient(ellipse at 10% 20%,rgba(74,222,128,0.45) 0%,transparent 50%),radial-gradient(ellipse at 90% 80%,rgba(250,204,21,0.4) 0%,transparent 50%),radial-gradient(ellipse at 55% 50%,rgba(163,230,53,0.2) 0%,transparent 55%),#061a0a">
+  <div class="absolute inset-0 grid-lines"></div>
+  <div class="blob" style="width:500px;height:500px;top:-80px;left:-100px;background:#4ADE80;opacity:0.4"></div>
+  <div class="blob" style="width:400px;height:400px;bottom:-60px;right:-80px;background:#FACC15;opacity:0.35"></div>
+  <div class="blob" style="width:260px;height:260px;top:45%;right:20%;background:#A3E635;opacity:0.25"></div>
+
+  <div class="max-w-6xl mx-auto px-6 md:px-16 relative z-10">
+
+    <!-- Header -->
+    <div class="reveal flex items-center gap-6 mb-5">
+      <span class="section-num">08</span>
+      <div>
+        <h2 class="text-4xl md:text-5xl font-bold heading-light">Consulting & Mentorship</h2>
+        <p class="text-base mt-1 text-muted-light">Expert guidance, hands-on training, career direction</p>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <p class="reveal text-lg leading-relaxed mb-14 max-w-2xl text-muted-light">
+      Whether you're a startup looking to integrate AI, an engineer levelling up, or a team wanting hands-on training — I'm available for <strong class="heading-light">consulting sessions, mentorship, and personalised skills training</strong>.
+    </p>
+
+    <!-- Service cards -->
+    <div class="grid md:grid-cols-3 gap-6 mb-14">
+      {services.map((s, i) => (
+        <div class={`reveal reveal-delay-${i + 1} glass-dark rounded-3xl p-7 flex flex-col hover:-translate-y-1 transition-all`}
+             style={`border-top:3px solid ${s.accent}`}>
+
+          <!-- Icon + Title -->
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-14 h-14 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0"
+                 style={`background:${s.accent}18;border:1px solid ${s.accent}33`}>
+              {s.icon}
+            </div>
+            <h3 class="text-xl font-bold heading-light">{s.title}</h3>
+          </div>
+
+          <!-- Description -->
+          <p class="text-base leading-relaxed text-muted-light mb-5">{s.desc}</p>
+
+          <!-- Bullet points -->
+          <ul class="space-y-2 mb-7 flex-1">
+            {s.points.map(pt => (
+              <li class="flex items-center gap-2.5 text-sm text-muted-light">
+                <span class="w-1.5 h-1.5 rounded-full flex-shrink-0" style={`background:${s.accent}`}></span>
+                {pt}
+              </li>
+            ))}
+          </ul>
+
+          <!-- CTA -->
+          <a href="#contact"
+             class="block text-center py-3 rounded-xl text-sm font-bold transition-all hover:-translate-y-0.5"
+             style={`background:${s.accent}20;color:${s.accent};border:1px solid ${s.accent}40`}>
+            {s.cta} →
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <!-- Bottom CTA banner -->
+    <div class="reveal glass-dark rounded-3xl p-8 flex flex-col md:flex-row items-center justify-between gap-6"
+         style="border:1px solid rgba(74,222,128,0.2)">
+      <div>
+        <h3 class="text-2xl font-bold heading-light mb-1">Ready to get started?</h3>
+        <p class="text-base text-muted-light">Drop me a message and I'll get back to you within 24 hours.</p>
+      </div>
+      <div class="flex gap-3 flex-shrink-0">
+        <a href="#contact"
+           class="px-7 py-3.5 rounded-xl font-bold text-sm transition-all hover:-translate-y-0.5"
+           style="background:linear-gradient(135deg,#4ADE80,#FACC15);color:#0f0f0f">
+          Contact Me →
+        </a>
+        <a href="mailto:saurabh.gupta18891@gmail.com"
+           class="px-7 py-3.5 rounded-xl font-bold text-sm transition-all hover:-translate-y-0.5"
+           style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.15)">
+          Email Directly
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
